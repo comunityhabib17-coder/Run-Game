@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111626">
+  <meta name="description" content="Game lari tiga jalur untuk berlatih kosakata bahasa Arab.">
+  <title>Lari Lughah — Game kosakata Arab</title>
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="Lari Lughah, beranda"><span class="mark" lang="ar" aria-hidden="true">ل</span><span>LARI<span class="accent">LUGHAH</span></span></a>
+      <button id="install" class="subtle" hidden>Pasang aplikasi</button>
+      <button id="sound" class="subtle sound" aria-pressed="false" aria-label="Suara" title="Aktifkan suara">♫</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><span></span> GAME KOSAKATA ARAB</p>
+        <h1>Lari Lughah<span class="accent">.</span></h1>
+        <p class="description">Susuri bazar, hindari rintangan, dan kejar kata Arab yang tepat.</p>
+      </div>
+      <div class="record"><span class="record-icon" aria-hidden="true">✦</span><div><small>Rekor pribadi</small><strong id="best">0</strong></div></div>
+    </div>
+    <div class="layout">
+      <section class="game" aria-label="Arena permainan">
+        <div class="stage" id="stage">
+          <canvas id="world" aria-hidden="true"></canvas>
+          <div class="hud" id="hud" hidden>
+            <span>SKOR <strong id="score">0</strong></span>
+            <span class="coins">✦ <strong id="coins">0</strong></span>
+            <button id="pause" class="subtle" aria-label="Jeda" title="Jeda">Ⅱ</button>
+          </div>
+          <div id="prompt" class="prompt" aria-live="polite" hidden></div>
+          <div id="gate-labels" class="gate-labels" aria-label="Pilihan kosakata" hidden><span lang="ar" dir="rtl"></span><span lang="ar" dir="rtl"></span><span lang="ar" dir="rtl"></span></div>
+          <div id="screen" class="screen">
+            <p id="screen-kicker" class="screen-kicker">BAZAR SENJA</p>
+            <h2 id="screen-title">Siap berlari?</h2>
+            <p id="screen-copy">Pilih jalur yang membawa kamu ke jawaban yang benar.</p>
+            <button id="start" class="primary">▶ &nbsp; Mulai bermain</button>
+            <form id="submit-score" hidden>
+              <label for="nickname">Nama panggilan</label>
+              <div class="submit-row"><input id="nickname" maxlength="20" placeholder="2–20 karakter" autocomplete="nickname" required><button id="save" class="subtle">Kirim skor</button></div>
+              <small id="save-status" role="status"></small>
+            </form>
+          </div>
+        </div>
+        <div id="touch" class="touch" hidden aria-label="Kontrol permainan">
+          <button data-move="left" class="subtle" aria-label="Ke kiri">←</button>
+          <button data-move="jump" class="subtle" aria-label="Lompat">↑</button>
+          <button data-move="slide" class="subtle" aria-label="Merunduk">↓</button>
+          <button data-move="right" class="subtle" aria-label="Ke kanan">→</button>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <nav class="tabs" aria-label="Informasi permainan" role="tablist">
+          <button id="tab-help" role="tab" aria-controls="panel-help" aria-selected="true">Cara main</button>
+          <button id="tab-words" role="tab" aria-controls="panel-words" aria-selected="false" tabindex="-1">Kosakata</button>
+          <button id="tab-rank" role="tab" aria-controls="panel-rank" aria-selected="false" tabindex="-1">Peringkat</button>
+        </nav>
+        <div class="panel" id="panel-help" role="tabpanel" aria-labelledby="tab-help">
+          <h2>Kuasai jalurnya</h2>
+          <div class="instruction"><span class="keys"><kbd>←</kbd><kbd>→</kbd></span><div><strong>Pindah jalur</strong><small>Geser kiri atau kanan</small></div></div>
+          <div class="instruction"><span class="keys"><kbd>↑</kbd></span><div><strong>Lompat</strong><small>Geser ke atas saat ada peti</small></div></div>
+          <div class="instruction"><span class="keys"><kbd>↓</kbd></span><div><strong>Merunduk</strong><small>Geser ke bawah saat ada palang</small></div></div>
+          <div class="tip"><span lang="ar" aria-hidden="true">أ</span><p>Masuk ke jalur dengan terjemahan yang tepat untuk mendapat <strong>+100 poin</strong>.</p></div>
+        </div>
+        <div class="panel" id="panel-words" role="tabpanel" aria-labelledby="tab-words" hidden>
+          <h2>Daftar kosakata</h2><p id="practice" class="muted"></p><ul id="words" class="words"></ul>
+        </div>
+        <div class="panel" id="panel-rank" role="tabpanel" aria-labelledby="tab-rank" hidden>
+          <h2>Papan skor</h2><p id="rank-status" class="muted" role="status"></p><ol id="rank" class="rank"></ol><button id="refresh" class="subtle">Muat ulang</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
